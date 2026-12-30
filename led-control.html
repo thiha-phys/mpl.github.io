@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <meta name="description" content="MPL Grade 11 project remotely switching two 5 mm LEDs with an ESP32-C3 over Bluetooth LE and Cloudflare.">
+  <title>5mm LED မီးလုံး ၂ လုံးကို အဝေးမှ ထိန်းချုပ်ခြင်း | MPL Physics Projects</title>
+  <link rel="stylesheet" href="school.css"><link rel="stylesheet" href="led-control.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/mpl-school-logo.png" alt=""></span><span><b>MPL PRIVATE SCHOOL</b><small>GRADE 11 · PHYSICS PROJECTS</small></span></a><nav aria-label="Main navigation"><a href="index.html#projects">Projects</a><a href="index.html#school">School</a></nav><a class="nav-cta" href="index.html">Home <span>↗</span></a></header>
+  <main>
+    <section class="led-hero"><a class="back-link" href="index.html#projects">← Project များသို့ ပြန်သွားရန်</a><div class="led-hero-grid"><div><p class="section-label">PROJECT 01 · ELECTRONICS</p><h1>5mm LED<br>မီးလုံး ၂ လုံးကို<br>အဝေးမှ<br><em>ထိန်းချုပ်ခြင်း</em></h1><div class="led-tags"><span>ESP32-C3 Super Mini</span><span>2 × 5mm LED</span><span>330 Ω resistor each</span><span>Laptop · BLE / Phone · Wi-Fi</span></div></div><div class="led-illustration" aria-hidden="true"><div class="led-glow"></div><div class="bulb-icon"><i></i><b></b><span></span></div><div class="led5-icon led5-one"><i></i><b></b></div><div class="led5-icon led5-two"><i></i><b></b></div><div class="board-icon"><strong>ESP32-C3</strong><span>BLE</span><i></i></div><div class="led-path path-a"></div><div class="led-path path-b"></div></div></div></section>
+
+    <section class="control-section" id="control"><div class="control-heading"><div><p class="section-label">LIVE CONTROL · WEBSITE</p><h2>LED မီးလုံးနှစ်လုံး ထိန်းချုပ်ရန်</h2><p>ဖုန်းကို Wi-Fi/internet ချိတ်ပြီး အောက်ကခလုတ်များကို သုံးပါ။ Account ဖွင့်ရန်၊ ခွင့်ပြုချက်တောင်းရန် မလိုပါ။</p></div><span class="connection-badge" id="connectionBadge" data-state="offline"><i></i><span id="connectionLabel">ESP32 bridge မချိတ်ထားပါ</span></span></div>
+      <div class="demo-grid"><article class="device-card lamp-card"><div class="device-card-top"><span>CHANNEL 01 · 5mm LED</span><span class="device-symbol">◉</span></div><div class="device-picture lamp-picture" id="led1Picture"><div class="lamp-glow"></div><div class="lamp-shape"><i></i><b></b><span></span></div></div><div class="device-bottom"><div><small>GPIO4 · 330 Ω</small><h3>LED မီးလုံး ၁</h3></div><span class="state-chip" id="led1State">OFF</span></div><button class="toggle-button" id="led1Button" type="button" disabled aria-pressed="false"><span class="toggle-dot"></span><span id="led1ButtonText">ဖွင့်ရန်</span></button></article>
+      <article class="device-card lamp-card"><div class="device-card-top"><span>CHANNEL 02 · 5mm LED</span><span class="device-symbol">◉</span></div><div class="device-picture lamp-picture" id="led2Picture"><div class="lamp-glow"></div><div class="lamp-shape"><i></i><b></b><span></span></div></div><div class="device-bottom"><div><small>GPIO5 · 330 Ω</small><h3>LED မီးလုံး ၂</h3></div><span class="state-chip" id="led2State">OFF</span></div><button class="toggle-button" id="led2Button" type="button" disabled aria-pressed="false"><span class="toggle-dot"></span><span id="led2ButtonText">ဖွင့်ရန်</span></button></article></div>
+      <div class="connect-panel"><div class="bluetooth-mark">ᛒ</div><div class="connect-copy"><b>စတင်အသုံးပြုရန် laptop BLE bridge လိုအပ်သည်</b><p>Laptop က ESP32 ကို Bluetooth LE နဲ့ချိတ်ပြီး bridge tab ကိုဖွင့်ထားပါ။ ဖုန်းများက internet ကနေ ဒီစာမျက်နှာကိုဝင်ရုံပါ။</p></div><a class="connect-button" href="bridge.html">Laptop bridge ဖွင့်ရန် <span>↗</span></a></div>
+      <p class="compat-note" id="connectionHelp">Cloudflare backend မချိတ်ရသေးပါက control ကို အသုံးပြု၍မရပါ။</p>
+    </section>
+
+    <section class="project-explain"><div><p class="section-label">HOW IT WORKS</p><h2>ရိုးရှင်းတဲ့ အချက်ပြမှု၊<br><em>လက်တွေ့ရလဒ်။</em></h2><p class="explain-text">Laptop က Bluetooth LE နဲ့ ESP32-C3 ကိုချိတ်ပြီး bridge လုပ်ထားပါတယ်။ ဖုန်းတွေက website ကို Wi-Fi/internet နဲ့ဝင်ပြီး Cloudflare မှတစ်ဆင့် command ပို့ပါတယ်။ Account သို့မဟုတ် ခွင့်ပြုချက် မလိုပါ။</p><div class="flow"><span>Laptop · BLE</span><b>→</b><span>Cloudflare</span><b>→</b><span>ESP32-C3</span><b>GPIO →</b><span>5mm LED × 2</span></div></div><aside class="learning-note"><span class="note-mark">✳</span><p class="section-label">PHYSICS CONNECTION</p><h3>သင်ခန်းစာနဲ့ project</h3><p>GPIO digital output, LED polarity, current-limiting resistor နဲ့ wireless command relay တို့ကို လက်တွေ့နားလည်စေပါတယ်။</p></aside></section>
+
+    <section class="safety-section"><div class="safety-icon">!</div><div><p class="section-label">အရေးကြီးသော လုံခြုံရေး</p><h2>LED တစ်လုံးစီမှာ resistor တစ်လုံးစီ တပ်ပါ။</h2><p>5mm LED တစ်လုံးစီအတွက် 330 Ω resistor နဲ့အစမ်းတပ်နိုင်ပါတယ်။ LED အရှည်ခြေထောက်ကို GPIO ဘက်၊ အတိုခြေထောက်ကို GND ဘက် ဆက်ပါ။ LED အရောင်အလိုက် forward voltage မတူနိုင်လို့ တောက်ပမှုနဲ့ current ကိုစစ်ပါ။</p><p>GPIO4 နဲ့ GPIO5 ကို LED များသို့ resistor ဖြတ်ပြီးသာ ဆက်ပါ။ 12 V supply ကို LED circuit ထဲ မထည့်ပါနှင့်။</p></div></section>
+  </main>
+  <script type="module" src="led-control.js"></script>
+</body></html>

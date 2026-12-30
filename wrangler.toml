@@ -1,0 +1,8 @@
+name = "mpl-g11-physics"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-17"
+
+[[durable_objects.bindings]]
+name = "LED_COORDINATOR"
+class_name = "LedCoordinator"
+script_name = "mpl-g11-led-coordinator"

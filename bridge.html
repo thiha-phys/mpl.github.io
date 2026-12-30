@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251e"><title>BLE Bridge · MPL Grade 11 Physics</title>
+  <link rel="stylesheet" href="school.css">
+  <style>
+    .bridge-main{min-height:72vh;padding:70px clamp(24px,10vw,150px);background:var(--forest);color:#f6f4eb}
+    .bridge-card{max-width:760px;margin:auto;padding:clamp(25px,5vw,55px);border:1px solid #596b59;background:#183529}
+    .bridge-card h1{font:500 clamp(35px,5vw,58px)/1.4 var(--serif);margin:8px 0 14px}
+    .bridge-card p{color:#c2cdc0;line-height:1.9}.bridge-label{color:#ddc98d;font-size:11px;letter-spacing:.14em;font-weight:700}
+    .bridge-status{display:flex;gap:10px;align-items:center;margin:24px 0;padding:14px;background:#10271e;border:1px solid #3c5844}
+    .bridge-status i{width:9px;height:9px;border-radius:50%;background:#9caa9c}.bridge-status[data-state=online] i{background:#79c18d;box-shadow:0 0 0 4px #79c18d25}.bridge-status[data-state=error] i{background:#e08770}
+    .bridge-actions{display:flex;gap:10px;flex-wrap:wrap}.bridge-actions button,.bridge-actions a{padding:13px 18px;border:1px solid #d9c88f;background:#dfcb91;color:#15291f;text-decoration:none;font:600 14px var(--sans);cursor:pointer}.bridge-actions button:disabled{opacity:.5;cursor:wait}.bridge-actions .secondary{background:transparent;color:#eee}
+    .bridge-help{font-size:13px!important;margin-top:24px}
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/mpl-school-logo.png" alt=""></span><span><b>MPL PRIVATE SCHOOL</b><small>GRADE 11 · PHYSICS PROJECTS</small></span></a><nav aria-label="Main navigation"><a href="index.html#projects">Projects</a><a href="index.html#school">School</a></nav><a class="nav-cta" href="led-control.html">Controls <span>↗</span></a></header>
+  <main class="bridge-main"><section class="bridge-card">
+    <span class="bridge-label">LAPTOP · BLUETOOTH LE</span><h1>ESP32-C3 BLE Bridge</h1>
+    <p>Laptop မှ Chrome သို့မဟုတ် Edge နဲ့ ESP32-C3 ကို Bluetooth LE ဖြင့်ချိတ်ပါ။ ချိတ်ဆက်ထားတဲ့အချိန်မှာ Cloudflare ကတစ်ဆင့် website ပေါ်က ဖုန်းများထံ live state ပို့ပြီး command များကို ESP32 သို့ relay လုပ်ပေးပါတယ်။ ဒီ tab ကိုဖွင့်ထားပါ။</p>
+    <div class="bridge-status" id="bridgeStatus" data-state="offline" role="status" aria-live="polite"><i></i><span id="bridgeMessage">မချိတ်ဆက်ရသေးပါ</span></div>
+    <div class="bridge-actions"><button id="connectBridge" type="button">ESP32 ချိတ်ရန် ↗</button><button id="disconnectBridge" class="secondary" type="button" disabled>ချိတ်ဆက်မှုဖြုတ်ရန်</button><a href="led-control.html">ထိန်းချုပ်စာမျက်နှာ</a></div>
+    <p class="bridge-help">ဒီ bridge မှာ account မလိုပါ။ ဖုန်းများက project site ကို Wi-Fi/internet နဲ့ဖွင့်နိုင်ရပါမယ်။ Laptop ကလည်း Cloudflare ကိုချိတ်ဆက်နိုင်တဲ့ internet ရှိရပါမယ်။ လက်ရှိ Chrome/Edge လို Web Bluetooth ပါတဲ့ browser သုံးပါ။</p>
+  </section></main>
+  <script type="module" src="bridge-control.js"></script>
+</body></html>
