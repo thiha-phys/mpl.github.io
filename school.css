@@ -110,3 +110,8 @@
   .hero-meta{gap:8px}
   .hero-scroll{left:18px}
 }
+
+/* Make the first electronics project read as a direct control link. */
+.group-card.group-live{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.group-card.group-live:hover,.group-card.group-live:focus-visible{transform:translateY(-2px);border-color:#a98d54;box-shadow:0 10px 24px #172d1b12}
+.group-card.group-live:focus-visible{outline:2px solid #9b814c;outline-offset:3px}
