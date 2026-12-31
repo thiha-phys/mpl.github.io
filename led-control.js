@@ -65,12 +65,12 @@ async function toggle(channel) {
 
 function handleVoiceCommand(transcript) {
   const normalized = transcript.toLowerCase().replace(/[.,!?]/g, ' ').replace(/\bthe\b/g, ' ').replace(/\s+/g, ' ').trim();
-  const match = normalized.match(/\b(?:turn|switch)\s+(on|off)\s+(?:led|light)\s+(1|one|won|first|2|two|to|second)\b/);
+  const match = normalized.match(/\bturn\s+(on|off)\s+(1|one|won|2|two|to)\b/);
   if (!match) {
-    voiceStatus.textContent = `မသိတဲ့ command ဖြစ်ပါတယ်: “${transcript}”. ဥပမာ “Turn on LED 1” လို့ပြောပါ။`;
+    voiceStatus.textContent = `မသိတဲ့ command ဖြစ်ပါတယ်: “${transcript}”. ဥပမာ “Turn on 1” လို့ပြောပါ။`;
     return;
   }
-  const channel = ['1', 'one', 'won', 'first'].includes(match[2]) ? 1 : 2;
+  const channel = ['1', 'one', 'won'].includes(match[2]) ? 1 : 2;
   const on = match[1] === 'on';
   if (!online) {
     voiceStatus.textContent = 'အသံ command ကို နားလည်ပါပြီ။ ဒါပေမယ့် ESP32 bridge မချိတ်ထားသေးပါ။';
