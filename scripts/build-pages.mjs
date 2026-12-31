@@ -9,6 +9,9 @@ const files = [
   'led-control.css',
   'led-control.js',
   'bridge-control.js',
+  'manifest.webmanifest',
+  'service-worker.js',
+  'pwa-register.js',
 ];
 
 await rm(output, { recursive: true, force: true });
@@ -18,3 +21,6 @@ for (const file of files) {
 }
 await mkdir(new URL('assets/', output), { recursive: true });
 await cp(new URL('../assets/mpl-school-logo.png', import.meta.url), new URL('assets/mpl-school-logo.png', output));
+for (const icon of ['pwa-icon-192.png', 'pwa-icon-512.png', 'pwa-maskable-512.png']) {
+  await cp(new URL(`../assets/${icon}`, import.meta.url), new URL(`assets/${icon}`, output));
+}

@@ -55,3 +55,58 @@
 
 /* Two small LEDs in the featured ESP32 demo. */
 .demo-led{position:absolute;width:24px;height:55px;z-index:1}.demo-led i{position:absolute;top:0;left:3px;width:18px;height:20px;border:1px solid #d9ca96;border-radius:50% 50% 42% 42%;background:#4b5948;box-shadow:0 0 10px #dfcc9140}.demo-led b{position:absolute;left:8px;top:18px;height:33px;border-left:2px solid #d9ca96;border-right:2px solid #d9ca96}.demo-led.led-a{left:24%;top:27%}.demo-led.led-b{left:73%;top:48%}
+
+/* Mobile layout: give the headline, illustration, and mentor their own space. */
+@media(max-width:620px){
+  .topbar{height:72px;padding:0 16px;gap:10px}
+  .brand{gap:9px;min-width:0}
+  .brand-mark{width:44px;height:44px}
+  .brand b{font-size:8px;letter-spacing:.08em}
+  .brand small{font-size:6px;letter-spacing:.08em}
+  .nav-cta{white-space:nowrap;font-size:8px;padding:9px 10px}
+  .hero{display:block;min-height:0;padding:38px 22px 61px}
+  .hero-copy{max-width:none}
+  .my-kicker{font-size:12px;margin:0 0 17px;line-height:1.8}
+  .hero h1{font-size:clamp(35px,9.5vw,50px);line-height:1.08;letter-spacing:-.04em}
+  .hero-text{font-size:12px;line-height:1.9;margin:20px 0}
+  .hero-actions{align-items:flex-start;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .button{font-size:10px;padding:13px 14px}
+  .text-link{font-size:10px;padding:12px 0}
+  .hero-meta{gap:12px;margin-top:25px;font-size:9px;flex-wrap:wrap}
+  .hero-meta b{font-size:17px}
+  .hero-art{position:relative;inset:auto;transform:none;width:min(100%,350px);height:235px;min-width:0;min-height:0;margin:15px auto 0;opacity:.8}
+  .hero-art .orbit-core{width:122px;height:122px}
+  .hero-art .orbit-core b{font-size:29px}
+  .hero-art .floating-chip{display:none}
+  .hero-art .art-caption{top:2px;bottom:auto;left:50%;font-size:7px;letter-spacing:.14em}
+  .hero-teacher{position:relative;right:auto;bottom:auto;max-width:none;align-items:flex-start;text-align:left;margin:2px 0 0}
+  .hero-teacher span{font-size:8px}
+  .hero-teacher strong{font-size:22px}
+  .hero-teacher small{font-size:9px;line-height:1.6}
+  .hero-scroll{left:22px;bottom:17px;font-size:7px}
+  .section{padding:62px 20px}
+  .section-heading h2{font-size:clamp(36px,10vw,44px)}
+  .featured-project{grid-template-columns:1fr}
+  .project-visual{min-height:250px}
+  .project-copy{min-height:0;padding:22px}
+  .group-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .school-profile{grid-template-columns:64px minmax(0,1fr);gap:13px;padding:32px 20px}
+  .school-profile-logo{width:64px;height:64px;padding:3px}
+  .school-profile-copy h2{font-size:21px}
+  .school-profile-copy .section-label{font-size:6px;line-height:1.6}
+  .school-profile-subtitle,.school-profile address{font-size:9px;line-height:1.8}
+  .school-profile-contact{grid-column:1/-1;margin-top:4px}
+  .school-profile-contact .section-label{font-size:8px}
+  .school-profile-contact a{font-size:15px;padding:5px 0}
+  footer{padding:20px;gap:12px}
+}
+@media(max-width:380px){
+  .topbar{padding:0 12px}
+  .brand{gap:7px}.brand-mark{width:39px;height:39px}
+  .brand b{font-size:7px}.brand small{font-size:5.5px}
+  .nav-cta{font-size:7px;padding:8px}
+  .hero{padding-left:18px;padding-right:18px}
+  .hero-actions{gap:10px}
+  .hero-meta{gap:8px}
+  .hero-scroll{left:18px}
+}

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10251e">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/pwa-icon-192.png">
   <meta name="description" content="MPL Grade 11 project remotely switching two 5 mm LEDs with an ESP32-C3 over Bluetooth LE and Cloudflare.">
   <title>5mm LED မီးလုံး ၂ လုံးကို အဝေးမှ ထိန်းချုပ်ခြင်း | MPL Physics Projects</title>
   <link rel="stylesheet" href="school.css"><link rel="stylesheet" href="led-control.css">
@@ -24,4 +25,5 @@
     <section class="safety-section"><div class="safety-icon">!</div><div><p class="section-label">အရေးကြီးသော လုံခြုံရေး</p><h2>LED တစ်လုံးစီမှာ resistor တစ်လုံးစီ တပ်ပါ။</h2><p>5mm LED တစ်လုံးစီအတွက် 330 Ω resistor နဲ့အစမ်းတပ်နိုင်ပါတယ်။ LED အရှည်ခြေထောက်ကို GPIO ဘက်၊ အတိုခြေထောက်ကို GND ဘက် ဆက်ပါ။ LED အရောင်အလိုက် forward voltage မတူနိုင်လို့ တောက်ပမှုနဲ့ current ကိုစစ်ပါ။</p><p>GPIO4 နဲ့ GPIO5 ကို LED များသို့ resistor ဖြတ်ပြီးသာ ဆက်ပါ။ 12 V supply ကို LED circuit ထဲ မထည့်ပါနှင့်။</p></div></section>
   </main>
   <script type="module" src="led-control.js"></script>
+  <script src="/pwa-register.js" defer></script>
 </body></html>
