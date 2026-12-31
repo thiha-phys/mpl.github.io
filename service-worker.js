@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mpl-physics-v4';
+const CACHE_NAME = 'mpl-physics-v5';
 const APP_SHELL = [
   '/',
   '/index.html',

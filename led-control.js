@@ -10,6 +10,7 @@ let online = false;
 let liveSocket;
 let reconnectTimer;
 let recognition;
+let voiceCommandHandled = false;
 
 function render(nextBits, isOnline) {
   bits = nextBits & 3;
@@ -65,36 +66,49 @@ async function toggle(channel) {
 
 function handleVoiceCommand(transcript) {
   const normalized = transcript.toLowerCase().replace(/[.,!?]/g, ' ').replace(/\bthe\b/g, ' ').replace(/\s+/g, ' ').trim();
-  const match = normalized.match(/\bturn\s+(on|off)\s+(1|one|won|2|two|to)\b/);
-  if (!match) {
-    voiceStatus.textContent = `မသိတဲ့ command ဖြစ်ပါတယ်: “${transcript}”. ဥပမာ “Turn on 1” လို့ပြောပါ။`;
-    return;
-  }
-  const channel = ['1', 'one', 'won'].includes(match[2]) ? 1 : 2;
+  const match = normalized.match(/\bturn\s+(on|off)\s+(?:(?:led|light|number)\s*)?(1|one|won|first|2|two|to|second)\b/);
+  if (!match) return false;
+  const channel = ['1', 'one', 'won', 'first'].includes(match[2]) ? 1 : 2;
   const on = match[1] === 'on';
+  voiceCommandHandled = true;
   if (!online) {
     voiceStatus.textContent = 'အသံ command ကို နားလည်ပါပြီ။ ဒါပေမယ့် ESP32 bridge မချိတ်ထားသေးပါ။';
-    return;
+    return true;
   }
   voiceStatus.textContent = `Command: ${on ? 'Turn on' : 'Turn off'} LED ${channel}`;
   sendCommand(channel, on);
+  return true;
 }
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
   recognition.lang = 'en-US';
   recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 3;
   recognition.addEventListener('start', () => {
+    voiceCommandHandled = false;
     voiceButton.classList.add('is-listening');
     voiceButton.setAttribute('aria-pressed', 'true');
     voiceStatus.textContent = 'နားထောင်နေပါတယ်… English command ကိုပြောပါ။';
   });
   recognition.addEventListener('result', (event) => {
-    const transcript = event.results?.[0]?.[0]?.transcript?.trim();
-    if (transcript) handleVoiceCommand(transcript);
-    else voiceStatus.textContent = 'အသံကို စာသားပြောင်းမရပါ။ ထပ်ပြောကြည့်ပါ။';
+    for (let i = event.resultIndex; i < event.results.length; i += 1) {
+      const result = event.results[i];
+      for (let alternative = 0; alternative < result.length; alternative += 1) {
+        const transcript = result[alternative].transcript?.trim();
+        if (transcript && handleVoiceCommand(transcript)) {
+          recognition.stop();
+          return;
+        }
+      }
+      if (result.isFinal && !voiceCommandHandled) {
+        const transcript = result[0]?.transcript?.trim();
+        voiceStatus.textContent = transcript
+          ? `ကြားရသည်: “${transcript}” — “Turn on 1” ပုံစံနဲ့ ထပ်ပြောကြည့်ပါ။`
+          : 'အသံကို စာသားပြောင်းမရပါ။ ထပ်ပြောကြည့်ပါ။';
+      }
+    }
   });
   recognition.addEventListener('error', (event) => {
     const messages = {
