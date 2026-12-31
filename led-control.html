@@ -20,9 +20,6 @@
       <p class="compat-note" id="connectionHelp">Cloudflare backend မချိတ်ရသေးပါက control ကို အသုံးပြု၍မရပါ။</p>
     </section>
 
-    <section class="project-explain"><div><p class="section-label">HOW IT WORKS</p><h2>ရိုးရှင်းတဲ့ အချက်ပြမှု၊<br><em>လက်တွေ့ရလဒ်။</em></h2><p class="explain-text">Laptop က Bluetooth LE နဲ့ ESP32-C3 ကိုချိတ်ပြီး bridge လုပ်ထားပါတယ်။ ဖုန်းတွေက website ကို Wi-Fi/internet နဲ့ဝင်ပြီး Cloudflare မှတစ်ဆင့် command ပို့ပါတယ်။ Account သို့မဟုတ် ခွင့်ပြုချက် မလိုပါ။</p><div class="flow"><span>Laptop · BLE</span><b>→</b><span>Cloudflare</span><b>→</b><span>ESP32-C3</span><b>GPIO →</b><span>5mm LED × 2</span></div></div><aside class="learning-note"><span class="note-mark">✳</span><p class="section-label">PHYSICS CONNECTION</p><h3>သင်ခန်းစာနဲ့ project</h3><p>GPIO digital output, LED polarity, current-limiting resistor နဲ့ wireless command relay တို့ကို လက်တွေ့နားလည်စေပါတယ်။</p></aside></section>
-
-    <section class="safety-section"><div class="safety-icon">!</div><div><p class="section-label">အရေးကြီးသော လုံခြုံရေး</p><h2>LED တစ်လုံးစီမှာ resistor တစ်လုံးစီ တပ်ပါ။</h2><p>5mm LED တစ်လုံးစီအတွက် 330 Ω resistor နဲ့အစမ်းတပ်နိုင်ပါတယ်။ LED အရှည်ခြေထောက်ကို GPIO ဘက်၊ အတိုခြေထောက်ကို GND ဘက် ဆက်ပါ။ LED အရောင်အလိုက် forward voltage မတူနိုင်လို့ တောက်ပမှုနဲ့ current ကိုစစ်ပါ။</p><p>GPIO4 နဲ့ GPIO5 ကို LED များသို့ resistor ဖြတ်ပြီးသာ ဆက်ပါ။ 12 V supply ကို LED circuit ထဲ မထည့်ပါနှင့်။</p></div></section>
   </main>
   <script type="module" src="led-control.js"></script>
   <script src="/pwa-register.js" defer></script>
