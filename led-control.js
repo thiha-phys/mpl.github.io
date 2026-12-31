@@ -2,10 +2,14 @@ const $ = (id) => document.getElementById(id);
 const badge = $('connectionBadge');
 const badgeLabel = $('connectionLabel');
 const buttons = { 1: $('led1Button'), 2: $('led2Button') };
+const voiceButton = $('voiceButton');
+const voiceStatus = $('voiceStatus');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let bits = 0;
 let online = false;
 let liveSocket;
 let reconnectTimer;
+let recognition;
 
 function render(nextBits, isOnline) {
   bits = nextBits & 3;
@@ -36,9 +40,7 @@ async function refresh() {
   }
 }
 
-async function toggle(channel) {
-  const mask = channel === 1 ? 1 : 2;
-  const on = !(bits & mask);
+async function sendCommand(channel, on) {
   buttons[channel].disabled = true;
   try {
     const response = await fetch('/api/control/command', {
@@ -51,8 +53,72 @@ async function toggle(channel) {
     render(data.bits, true);
   } catch (error) {
     $('connectionHelp').textContent = error.message;
+    if (recognition) voiceStatus.textContent = error.message;
     await refresh();
   }
+}
+
+async function toggle(channel) {
+  const mask = channel === 1 ? 1 : 2;
+  await sendCommand(channel, !(bits & mask));
+}
+
+function handleVoiceCommand(transcript) {
+  const normalized = transcript.toLowerCase().replace(/[.,!?]/g, ' ').replace(/\bthe\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const match = normalized.match(/\b(?:turn|switch)\s+(on|off)\s+(?:led|light)\s+(1|one|won|first|2|two|to|second)\b/);
+  if (!match) {
+    voiceStatus.textContent = `မသိတဲ့ command ဖြစ်ပါတယ်: “${transcript}”. ဥပမာ “Turn on LED 1” လို့ပြောပါ။`;
+    return;
+  }
+  const channel = ['1', 'one', 'won', 'first'].includes(match[2]) ? 1 : 2;
+  const on = match[1] === 'on';
+  if (!online) {
+    voiceStatus.textContent = 'အသံ command ကို နားလည်ပါပြီ။ ဒါပေမယ့် ESP32 bridge မချိတ်ထားသေးပါ။';
+    return;
+  }
+  voiceStatus.textContent = `Command: ${on ? 'Turn on' : 'Turn off'} LED ${channel}`;
+  sendCommand(channel, on);
+}
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.addEventListener('start', () => {
+    voiceButton.classList.add('is-listening');
+    voiceButton.setAttribute('aria-pressed', 'true');
+    voiceStatus.textContent = 'နားထောင်နေပါတယ်… English command ကိုပြောပါ။';
+  });
+  recognition.addEventListener('result', (event) => {
+    const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+    if (transcript) handleVoiceCommand(transcript);
+    else voiceStatus.textContent = 'အသံကို စာသားပြောင်းမရပါ။ ထပ်ပြောကြည့်ပါ။';
+  });
+  recognition.addEventListener('error', (event) => {
+    const messages = {
+      'not-allowed': 'Microphone permission ကို browser settings မှာ Allow လုပ်ပါ။',
+      'service-not-allowed': 'ဒီ browser မှာ speech recognition ကို ခွင့်မပြုပါ။ Chrome မှာစမ်းကြည့်ပါ။',
+      'no-speech': 'အသံမကြားရပါ။ ထပ်စမ်းကြည့်ပါ။',
+      'network': 'Speech recognition အတွက် internet connection ကို စစ်ပါ။',
+    };
+    voiceStatus.textContent = messages[event.error] || `အသံဖတ်ရာမှာ ပြဿနာရှိပါတယ် (${event.error})။`;
+  });
+  recognition.addEventListener('end', () => {
+    voiceButton.classList.remove('is-listening');
+    voiceButton.setAttribute('aria-pressed', 'false');
+  });
+  voiceButton.addEventListener('click', () => {
+    try {
+      recognition.start();
+    } catch {
+      voiceStatus.textContent = 'အသံဖတ်စနစ် အလုပ်လုပ်နေပြီးသားပါ။ ခဏစောင့်ပြီး ထပ်နှိပ်ပါ။';
+    }
+  });
+} else {
+  voiceButton.disabled = true;
+  voiceStatus.textContent = 'ဒီ browser မှာ voice recognition မရနိုင်ပါ။ Android Chrome မှာဖွင့်ပါ။';
 }
 
 function connectLive() {

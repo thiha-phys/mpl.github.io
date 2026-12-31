@@ -8,6 +8,14 @@
 .led-hero h1{font-size:clamp(30px,3.1vw,42px);line-height:1.55;letter-spacing:0;max-width:none;overflow-wrap:normal}
 .led-tags{margin-top:15px}
 .connect-button{text-decoration:none}
+.voice-panel{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 13px;margin:0 0 14px;padding:15px 17px;background:#fff;border:1px solid #e5e6dc}
+.voice-button{min-height:40px;padding:0 15px;border:0;border-radius:3px;background:#17372a;color:#f7f6ef;font:600 10px var(--sans);cursor:pointer}
+.voice-button>span{display:inline-block;margin-right:7px;color:#d8c486;font-size:9px}
+.voice-button.is-listening{background:#a4483a;box-shadow:0 0 0 4px #a4483a20}
+.voice-button:disabled{opacity:.55;cursor:not-allowed}
+.voice-panel p{margin:0;color:#66746a;font-size:10px;line-height:1.7}
+.voice-status{grid-column:1/-1;color:#7d867c;font-size:9px;line-height:1.6}
+@media(max-width:560px){.voice-panel{grid-template-columns:1fr}.voice-panel p{font-size:9px}.voice-status{grid-column:auto}}
 .led5-icon{position:absolute;width:40px;height:78px;z-index:1}.led5-icon i{position:absolute;left:5px;top:0;width:30px;height:32px;border:2px solid #caba83;border-radius:50% 50% 40% 40%;background:#4a5540;box-shadow:0 0 18px #e1cd8d25}.led5-icon b{position:absolute;left:14px;top:30px;width:12px;height:42px;border-left:2px solid #caba83;border-right:2px solid #caba83}.led5-one{right:18%;top:20%}.led5-two{right:4%;top:45%;transform:scale(.78)}
 @media(max-width:720px){.led-hero h1{font-size:34px;line-height:1.55}}
 @media(max-width:380px){.led-hero h1{font-size:30px;line-height:1.6}}
